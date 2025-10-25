@@ -44,7 +44,12 @@ function createWindow() {
 
 function createTray() {
   const iconPath = path.join(__dirname, 'icon.png');
-  tray = new Tray(iconPath);
+  try {
+    tray = new Tray(iconPath);
+  } catch (error) {
+    console.warn('Could not create tray icon:', error.message);
+    return;
+  }
 
   const contextMenu = Menu.buildFromTemplate([
     {
