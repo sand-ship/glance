@@ -6,17 +6,22 @@ let tray = null;
 let isOverlayActive = false;
 
 function createWindow() {
+  const { width, height } = screen.getPrimaryDisplay().workAreaSize;
+
   mainWindow = new BrowserWindow({
-    width: 1200,
-    height: 800,
-    transparent: false,
-    frame: true,
-    alwaysOnTop: false,
-    skipTaskbar: false,
-    resizable: true,
-    movable: true,
-    fullscreen: false,
-    hasShadow: true,
+    width,
+    height,
+    x: 0,
+    y: 0,
+    transparent: true,
+    frame: false,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    resizable: false,
+    movable: false,
+    fullscreenable: false,
+    hasShadow: false,
+    focusable: true,
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -24,11 +29,13 @@ function createWindow() {
     }
   });
 
+  mainWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  mainWindow.setIgnoreMouseEvents(true, { forward: true });
+
   const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
 
   if (isDev) {
     mainWindow.loadURL('http://localhost:5173');
-    mainWindow.webContents.openDevTools({ mode: 'detach' });
   } else {
     mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
   }
@@ -49,7 +56,7 @@ function createTray() {
 
   const contextMenu = Menu.buildFromTemplate([
     {
-      label: 'Toggle Overlay (Ctrl+Shift)',
+      label: 'Toggle Overlay',
       click: () => {
         toggleOverlay();
       }
@@ -58,6 +65,7 @@ function createTray() {
       label: 'Show Settings',
       click: () => {
         if (mainWindow) {
+          mainWindow.setIgnoreMouseEvents(false);
           mainWindow.webContents.send('open-settings');
         }
       }
@@ -66,6 +74,7 @@ function createTray() {
       label: 'Open Canvas',
       click: () => {
         if (mainWindow) {
+          mainWindow.setIgnoreMouseEvents(false);
           mainWindow.webContents.send('open-canvas');
         }
       }

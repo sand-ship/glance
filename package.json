@@ -1,7 +1,8 @@
 {
   "name": "glance",
-  "private": true,
   "version": "1.0.0",
+  "description": "Professional screen pointer and canvas overlay for presentations, workshops, and screen sharing",
+  "license": "MIT",
   "main": "electron/main.js",
   "scripts": {
     "dev": "vite",
@@ -13,7 +14,6 @@
     "electron:build": "vite build && electron-builder"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.57.4",
     "lucide-react": "^0.344.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
@@ -50,16 +50,25 @@
     },
     "mac": {
       "category": "public.app-category.productivity",
-      "icon": "electron/icon.icns",
-      "target": ["dmg", "zip"]
+      "icon": "electron/icon.png",
+      "target": [
+        "dmg",
+        "zip"
+      ]
     },
     "win": {
-      "icon": "electron/icon.ico",
-      "target": ["nsis", "portable"]
+      "icon": "electron/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
     },
     "linux": {
       "icon": "electron/icon.png",
-      "target": ["AppImage", "deb"],
+      "target": [
+        "AppImage",
+        "deb"
+      ],
       "category": "Utility"
     }
   }

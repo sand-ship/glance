@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Pointer, Palette, Settings as SettingsIcon } from 'lucide-react';
 import { PointerOverlay } from './components/PointerOverlay';
 import { Canvas } from './components/Canvas';
 import { SettingsPanel } from './components/SettingsPanel';
@@ -125,128 +124,22 @@ function App() {
     currentOpacity: preferences.pointer_opacity,
   });
 
+  const handleCloseSettings = () => {
+    setShowSettings(false);
+    if (window.electron) {
+      window.electron.setClickThrough(true);
+    }
+  };
+
+  const handleCloseCanvas = () => {
+    setShowCanvas(false);
+    if (window.electron) {
+      window.electron.setClickThrough(true);
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      <div className="container mx-auto px-4 py-16">
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <Pointer className="text-blue-500" size={48} />
-            <h1 className="text-6xl font-bold text-white">Glance</h1>
-          </div>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            Professional screen pointer and canvas tool for presentations, workshops, and screen sharing
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
-          <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-blue-500 transition-all">
-            <div className="bg-blue-600 rounded-xl p-3 w-fit mb-4">
-              <Pointer className="text-white" size={24} />
-            </div>
-            <h3 className="text-xl font-bold text-white mb-3">19 Pointer Types</h3>
-            <p className="text-gray-400">
-              Choose from spotlight, lasers, magnifier, blur effects, and more to highlight what matters
-            </p>
-          </div>
-
-          <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-blue-500 transition-all">
-            <div className="bg-green-600 rounded-xl p-3 w-fit mb-4">
-              <Palette className="text-white" size={24} />
-            </div>
-            <h3 className="text-xl font-bold text-white mb-3">Drawing Tools</h3>
-            <p className="text-gray-400">
-              Annotate your screen with pen, shapes, and highlighting tools for better communication
-            </p>
-          </div>
-
-          <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-blue-500 transition-all">
-            <div className="bg-purple-600 rounded-xl p-3 w-fit mb-4">
-              <SettingsIcon className="text-white" size={24} />
-            </div>
-            <h3 className="text-xl font-bold text-white mb-3">Customizable</h3>
-            <p className="text-gray-400">
-              Adjust size, opacity, colors, and keyboard shortcuts to match your workflow
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 max-w-3xl mx-auto mb-12">
-          <h2 className="text-2xl font-bold text-white mb-6">Quick Start Guide</h2>
-
-          <div className="space-y-4">
-            <div className="flex gap-4">
-              <div className="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center text-white font-bold flex-shrink-0">
-                1
-              </div>
-              <div>
-                <h4 className="text-white font-semibold mb-1">Activate Pointer</h4>
-                <p className="text-gray-400">
-                  Press <kbd className="px-2 py-1 bg-gray-700 rounded text-sm">Ctrl</kbd> + <kbd className="px-2 py-1 bg-gray-700 rounded text-sm">Shift</kbd> simultaneously or configure a long-press in settings
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center text-white font-bold flex-shrink-0">
-                2
-              </div>
-              <div>
-                <h4 className="text-white font-semibold mb-1">Adjust Size & Opacity</h4>
-                <p className="text-gray-400">
-                  Scroll vertically to change size. Hold <kbd className="px-2 py-1 bg-gray-700 rounded text-sm">Shift</kbd> + scroll horizontally to change opacity
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center text-white font-bold flex-shrink-0">
-                3
-              </div>
-              <div>
-                <h4 className="text-white font-semibold mb-1">Switch Pointers</h4>
-                <p className="text-gray-400">
-                  Use <kbd className="px-2 py-1 bg-gray-700 rounded text-sm">←</kbd> and <kbd className="px-2 py-1 bg-gray-700 rounded text-sm">→</kbd> arrow keys to cycle through pointer types
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="bg-blue-600 rounded-full w-8 h-8 flex items-center justify-center text-white font-bold flex-shrink-0">
-                4
-              </div>
-              <div>
-                <h4 className="text-white font-semibold mb-1">Draw Annotations</h4>
-                <p className="text-gray-400">
-                  Enable drawing in settings, then click and drag to draw paths. Press <kbd className="px-2 py-1 bg-gray-700 rounded text-sm">Delete</kbd> to remove the last path
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-4 justify-center">
-          <button
-            onClick={() => setShowSettings(true)}
-            className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-xl flex items-center gap-3"
-          >
-            <SettingsIcon size={20} />
-            Open Settings
-          </button>
-
-          <button
-            onClick={() => setShowCanvas(true)}
-            className="px-8 py-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-xl flex items-center gap-3"
-          >
-            <Palette size={20} />
-            Launch Canvas
-          </button>
-        </div>
-
-        <div className="mt-12 text-center text-gray-500 text-sm">
-          <p>Press <kbd className="px-2 py-1 bg-gray-700 rounded">Ctrl</kbd> + <kbd className="px-2 py-1 bg-gray-700 rounded">Shift</kbd> to activate the pointer overlay</p>
-        </div>
-      </div>
-
+    <>
       <PointerOverlay
         isActive={isActive && !showCanvas}
         pointerType={preferences.active_pointer_type}
@@ -257,7 +150,7 @@ function App() {
 
       <Canvas
         isActive={showCanvas}
-        onClose={() => setShowCanvas(false)}
+        onClose={handleCloseCanvas}
         backgroundColor={preferences.canvas_background_color}
         drawingColor={preferences.canvas_drawing_color}
         toolbarPosition={preferences.toolbar_position}
@@ -265,12 +158,12 @@ function App() {
 
       <SettingsPanel
         isOpen={showSettings}
-        onClose={() => setShowSettings(false)}
+        onClose={handleCloseSettings}
         preferences={preferences}
         onPreferencesChange={updatePreferences}
         availablePointers={ALL_POINTERS}
       />
-    </div>
+    </>
   );
 }
 

@@ -19,14 +19,6 @@ export type PointerType =
   | 'gun_sight'
   | 'barrier';
 
-export interface PointerConfig {
-  id: string;
-  pointer_type: PointerType;
-  display_order: number;
-  is_enabled: boolean;
-  custom_settings: Record<string, unknown>;
-}
-
 export interface UserPreferences {
   id: string;
   active_pointer_type: PointerType;
